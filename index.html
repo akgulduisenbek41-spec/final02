@@ -279,6 +279,116 @@ button.req:hover{border-color:var(--cyan)}
 .leaflet-marker-icon.map-pin{display:flex;align-items:center;justify-content:center;line-height:1;cursor:pointer}
 .leaflet-tile-pane.neon{filter:hue-rotate(235deg) saturate(1.8) brightness(1.05)}
 .tilt-probe{position:absolute;width:0;height:0;pointer-events:none}
+.route-bar{position:absolute;bottom:82px;left:10px;right:10px;z-index:8;padding:8px 14px 12px;border-radius:22px;border:1px solid var(--border);background:var(--glass-fill);backdrop-filter:blur(18px);font-size:11px;display:flex;flex-direction:column;gap:6px}
+.route-bar[hidden]{display:none}
+.rb-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.rb-top strong{font-size:12px}
+.rb-top button{padding:2px 9px;border-radius:12px;background:var(--neon-fill);border:1px solid var(--border);font-size:12px;color:var(--foreground)}
+.rb-grab{width:36px;height:4px;border-radius:3px;background:var(--border);align-self:center}
+.rb-modes{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.rb-modes button{display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 2px;min-height:58px;border-radius:16px;border:1px solid var(--border);background:transparent;color:var(--foreground)}
+.rb-modes .rm-ic{font-size:18px;line-height:1}.rb-modes b{font-size:12px}.rb-modes small{font-size:9px;opacity:.75}
+.rb-modes .active{background:var(--neon-fill);border-color:#22c55e;box-shadow:0 0 10px rgba(34,197,94,.45)}
+.rb-warn{color:var(--destructive)}.rb-ok{color:var(--success)}
+#rbLegend{font-size:10px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}.lg{display:inline-block;width:22px;height:5px;border-radius:3px}.lg.dash{background:repeating-linear-gradient(90deg,#ff9f43 0 5px,transparent 5px 9px);margin-left:6px}
+.map-bottom-row{position:absolute;left:13px;bottom:92px;z-index:2;display:flex;align-items:center;gap:8px}
+.map-bottom-row .live-label{position:static}
+.step-chip{display:flex;align-items:center;gap:5px;min-height:28px;padding:6px 10px;border:0;border-radius:25px;font-size:9px;font-weight:800;color:var(--secondary);box-shadow:var(--glow);background:linear-gradient(90deg,#86efac var(--p,0%),oklch(.91 .06 280 / .94) var(--p,0%))}
+
+/* ===== Такси: толық экран, Яндекс Такси стилі ===== */
+.overlay.ov-taxi{padding:0;background:#fff;backdrop-filter:none;place-items:stretch}
+.qadam-modal.modal-taxi{width:100%;max-width:none;height:100%;max-height:none;border:0;border-radius:0;padding:0;gap:0;display:flex;flex-direction:column;overflow:hidden;background:#fff;color:#21201f;box-shadow:none;backdrop-filter:none}
+.modal-taxi #mTitle,.modal-taxi #mDesc{display:none}
+.modal-taxi .modal-close{top:14px;left:14px;right:auto;width:38px;height:38px;background:#fff;color:#21201f;box-shadow:0 2px 10px rgba(0,0,0,.18);z-index:5}
+.modal-taxi .modal-close svg{width:20px;height:20px}
+.modal-taxi .modal-body{flex:1;min-height:0;display:flex;flex-direction:column;gap:0}
+.modal-taxi p{color:inherit;font-size:inherit;line-height:1.3}
+.modal-taxi .feedback{position:absolute;left:14px;right:14px;top:62px;z-index:6;background:#21201f;color:#fff!important;padding:9px 12px;border-radius:12px;font-size:12px}
+.tx-screen{flex:1;min-height:0;display:flex;flex-direction:column;font-family:var(--font-sans)}
+.tx-map{flex:0 0 150px;position:relative;background:#ece9e1}
+.tx-map svg{width:100%;height:100%}
+.tx-sheet{flex:1;min-height:0;display:flex;flex-direction:column;margin-top:-20px;position:relative;border-radius:22px 22px 0 0;background:#fff;box-shadow:0 -6px 20px rgba(0,0,0,.08)}
+.tx-sheet::before{content:'';align-self:center;width:36px;height:4px;border-radius:2px;background:#d9d7d0;margin:8px 0 2px}
+.tx-scroll{flex:1;min-height:0;overflow:auto;padding:8px 14px 10px;display:flex;flex-direction:column;gap:12px}
+.tx-tabs{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:3px;border-radius:14px;background:#f1f0eb}
+.tx-tabs button{height:36px;border-radius:11px;font-size:13.5px;font-weight:700;color:#8a8982;text-align:center;display:flex;align-items:center;justify-content:center;gap:6px}
+.tx-tabs button.on{background:#fff;color:#21201f;box-shadow:0 1px 4px rgba(0,0,0,.14)}
+.tx-route{display:flex;align-items:stretch;gap:10px;padding:2px 12px;border-radius:16px;background:#f4f3ef}
+.tx-dots{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:6px 0}
+.tx-dots i{width:12px;height:12px;border-radius:50%;border:3.5px solid #21201f;background:#fff}
+.tx-dots i.d{border-radius:3px;border-color:#21201f;background:#FFD21F}
+.tx-dots b{width:2px;flex:1;min-height:20px;background:#cfcdc5}
+.tx-fields{flex:1;min-width:0;display:flex;flex-direction:column}
+.tx-row{display:flex;align-items:center;min-height:48px}
+.tx-row+.tx-row{border-top:1px solid #e3e1da}
+.tx-in{flex:1;min-width:0;width:100%;padding:12px 0;border:0;background:transparent;color:#21201f;font:600 15px var(--font-sans);outline:0}
+.tx-in::placeholder,.tx-ex::placeholder{color:#a3a29b;font-weight:500}
+.tx-chips{display:flex;gap:6px;overflow-x:auto}
+.tx-chips button{flex:0 0 auto;height:32px;padding:0 12px;border-radius:16px;background:#f4f3ef;color:#21201f;font-size:12px;font-weight:600;text-align:center;white-space:nowrap}
+.tx-sug{display:flex;flex-direction:column;max-height:168px;overflow:auto}
+.tx-sug:empty{display:none}
+.tx-sug button{text-align:left;padding:10px 4px;border:0;border-bottom:1px solid #eeede8;background:transparent;color:#21201f;font-size:14px;display:flex;flex-direction:column}
+.tx-sug small{color:#8a8982;font-size:11px}
+.tx-meta{display:flex;gap:6px;font-size:12px;font-weight:700;color:#6c6b65}
+.tx-meta span{padding:4px 10px;border-radius:20px;background:#f4f3ef}
+.tx-cards{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px}
+.tx-card{flex:1 0 108px;position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:11px 10px 30px;min-height:104px;border-radius:16px;border:2px solid transparent;background:#f4f3ef;color:#21201f;text-align:left}
+.tx-card b{font-size:14px}
+.tx-card strong{font-size:13px;font-weight:700}
+.tx-card small{font-size:10.5px;color:#8a8982;line-height:1.2}
+.tx-card .ic{position:absolute;right:8px;bottom:4px;font-size:30px;line-height:1}
+.tx-card.on{background:#fff;border-color:#21201f}
+.tx-opts{display:flex;flex-direction:column;gap:8px}
+.tx-ex{width:100%;padding:12px 14px;border-radius:14px;border:0;background:#f4f3ef;color:#21201f;font:500 14px var(--font-sans);outline:0}
+.tx-pay{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:3px;border-radius:14px;background:#f1f0eb}
+.tx-pay button{height:36px;border-radius:11px;font-size:13px;font-weight:700;color:#8a8982;text-align:center}
+.tx-pay button.on{background:#fff;color:#21201f;box-shadow:0 1px 4px rgba(0,0,0,.14)}
+.modal-taxi .tx-note,.modal-taxi .tx-hint{font-size:11.5px;color:#8a8982;line-height:1.35}
+.tx-hint{padding:6px 2px}
+.tx-bar{padding:10px 14px 16px;background:#fff;box-shadow:0 -4px 14px rgba(0,0,0,.06)}
+.tx-go{width:100%;height:54px;border-radius:16px;background:#FFD21F;color:#21201f;font-size:16px;font-weight:800;text-align:center;display:flex;align-items:center;justify-content:center;gap:8px}
+.tx-go:disabled{background:#eceae3;color:#a3a29b}
+.tx-go:not(:disabled):active{filter:brightness(.95)}
+.tx-done{flex:1;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;font-size:14px;padding-top:6px}
+.tx-done>strong{font-size:18px}
+.tx-ok{width:56px;height:56px;border-radius:50%;background:#FFD21F;color:#21201f;display:grid;place-items:center;font-size:28px;font-weight:900}
+.tx-card-info{width:100%;text-align:left;padding:12px 14px;border-radius:16px;background:#f4f3ef;display:flex;flex-direction:column;gap:6px;font-size:13.5px}
+.tx-card-info small{color:#8a8982;font-size:11px}
+.info-card{z-index:9}#icText{font-size:12px}
+.rb-go{padding:10px;border-radius:18px;border:0;background:#22c55e;color:#06210f;font-weight:800;font-size:12px}
+.route-bar.nav-bar{top:104px;bottom:auto;left:16px;right:16px;padding:11px 14px;gap:7px}.nb-main{display:flex;align-items:center;gap:12px}.nb-icon{font-size:38px;line-height:1;width:46px;text-align:center;color:#22c55e}
+.nb-main strong{font-size:14px;display:block}.nb-dist{font-size:20px;font-weight:800;color:#22c55e}
+.nb-foot{display:flex;align-items:center;gap:8px}.nb-foot span{flex:1;font-size:10px}
+.nb-foot button{padding:6px 12px;border-radius:14px;border:1px solid var(--border);background:var(--neon-fill);color:var(--foreground);font-size:11px}
+.nav-dot{width:18px;height:18px;border-radius:50%;background:#22c55e;border:3px solid #fff;box-shadow:0 0 0 8px rgba(34,197,94,.3)}
+
+#mapStatus,.map-demo{display:none!important}
+.maplibregl-ctrl-attrib,.maplibregl-ctrl-logo,.leaflet-control-attribution{display:none!important}
+
+/* ===== Навигация: 2GIS стилі ===== */
+.nav-ui{position:absolute;inset:0;z-index:8;pointer-events:none}
+.nav-ui[hidden]{display:none}
+.nav-ui>*{pointer-events:none}
+.nav-ui .nav-top,.nav-ui .nav-warn,.nav-ui .nav-bottom{pointer-events:auto}
+.nav-topwrap{position:absolute;top:98px;left:12px;right:12px;display:flex;flex-direction:column;gap:8px}
+.nav-top{display:flex;gap:14px;align-items:center;padding:13px 16px;border-radius:26px;color:#fff;background:linear-gradient(145deg,#3b8bff,#1448d9);box-shadow:0 10px 30px rgba(20,72,217,.55),inset 0 1px 0 rgba(255,255,255,.35)}
+.nt-icon{width:66px;height:66px;flex-shrink:0;border-radius:20px;background:rgba(255,255,255,.17);display:grid;place-items:center}
+.nt-icon svg{width:50px;height:50px;display:block}
+.nt-body{min-width:0;display:flex;flex-direction:column;gap:2px}
+.nav-top .nb-dist{font-size:30px;font-weight:900;line-height:1.05;color:#fff}
+.nav-top #nbText{font-size:15px;font-weight:700;line-height:1.25;color:#fff;display:block}
+.nav-top #nbNext{font-size:11.5px;opacity:.85;line-height:1.25}
+.nav-warn{padding:9px 13px;border-radius:16px;background:rgba(255,159,67,.96);color:#2a1600;font-size:11.5px;font-weight:700;line-height:1.3;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.nav-warn[hidden]{display:none}
+.nav-bottom{position:absolute;left:12px;right:12px;bottom:82px;padding:12px 14px;border-radius:22px;border:1px solid var(--border);background:var(--glass-fill);backdrop-filter:blur(18px);display:flex;flex-direction:column;gap:9px}
+.nb-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center}
+.nb-stats b{display:block;font-size:19px;font-weight:800;line-height:1.1}
+.nb-stats small{font-size:10px;opacity:.7}
+.nav-bottom .nb-foot span{font-size:10px}
+#nbDemo{color:#ffb454;font-weight:800}
+/* позиция көрсеткісі (көк үшбұрыш) */
+.nav-arrow{--na:#2b7fff;--nb:#8fc0ff;width:48px;height:48px;filter:drop-shadow(0 0 9px rgba(43,127,255,.95)) drop-shadow(0 2px 3px rgba(0,0,0,.45));will-change:transform}
+.nav-arrow svg{width:100%;height:100%;display:block;overflow:visible}
+.nav-arrow.demo{--na:#f59e0b;--nb:#ffd89a;filter:drop-shadow(0 0 9px rgba(245,158,11,.9)) drop-shadow(0 2px 3px rgba(0,0,0,.45))}
+.nav-arrow-l{background:transparent;border:0}
 </style>
 </head>
 <body>
@@ -334,7 +444,7 @@ button.req:hover{border-color:var(--cyan)}
           <button type="button" data-panel="report"><span class="mi"><svg class="i"><use href="#i-alert"/></svg></span><span><strong>Жол мәселесін хабарлау</strong><small>Фото жіберіп, мәселені білдіріңіз</small></span></button>
           <button type="button" data-panel="cashback"><span class="mi"><svg class="i"><use href="#i-gift"/></svg></span><span><strong>Кэшбек алу</strong><small>Қалаға үлес қосып, сыйлық алыңыз</small></span></button>
           <button type="button" data-panel="transport"><span class="mi"><svg class="i"><use href="#i-bus"/></svg></span><span><strong>Қоғамдық көлік</strong><small>Қала бағыттары мен аялдамалар</small></span></button>
-          <button type="button" data-panel="taxi"><span class="mi"><svg class="i"><use href="#i-car"/></svg></span><span><strong>Такси бағасы</strong><small>Маршрут бойынша бағалар</small></span></button>
+          <button type="button" data-panel="taxi"><span class="mi"><svg class="i"><use href="#i-car"/></svg></span><span><strong>Такси</strong><small>Такси</small></span></button>
           <button type="button" data-panel="scan"><span class="mi"><svg class="i"><use href="#i-scan"/></svg></span><span><strong>QR сканер</strong><small>Камера арқылы сканерлеу</small></span></button>
         </div>
       </div>
@@ -361,7 +471,7 @@ button.req:hover{border-color:var(--cyan)}
         <button class="btn btn-icon map-control-button" id="zoomOut" aria-label="Алыстату"><svg class="i"><use href="#i-minus"/></svg></button>
       </div>
       <button class="btn btn-icon map-control-button location-control" id="locate" aria-label="Менің орным"><svg class="i"><use href="#i-locate"/></svg></button>
-      <div class="live-label"><i></i> LIVE <span id="mapStatus">· Карта жүктелуде…</span></div>
+      <div class="map-bottom-row"><button type="button" class="step-chip" id="stepChip" aria-label="Қадам санағыш"><span>👟</span><span id="stepTxt">0 / 15 000</span></button><div class="live-label"><i></i> LIVE <span id="mapStatus">· Карта жүктелуде…</span></div></div>
       <div class="map-demo">Белгілер — үлгі деректер</div>
       <div class="location-message" id="locMsg" role="status" hidden></div>
     </div>
@@ -396,6 +506,18 @@ button.req:hover{border-color:var(--cyan)}
   </section>
 
   <div class="pick-bar" id="pickBar" hidden role="status"><svg class="i"><use href="#i-map-pin"/></svg><span>Картадан орынды басып таңдаңыз</span><button type="button" id="pickCancel">Бас тарту</button></div>
+  <div class="route-bar" id="routeBar" hidden role="status"><div class="rb-grab"></div><div class="rb-top"><strong id="rbTitle"></strong><button type="button" id="rbClose" aria-label="Жабу">✕</button></div><div class="rb-modes"><button type="button" data-rm="car" title="Көлік" aria-label="Көлік"><span class="rm-ic">🚗</span><b id="rbT-car">…</b><small id="rbD-car"></small></button><button type="button" data-rm="bus" title="Автобус" aria-label="Автобус"><span class="rm-ic">🚌</span><b id="rbT-bus">…</b><small id="rbD-bus"></small></button><button type="button" data-rm="foot" title="Жаяу" aria-label="Жаяу"><span class="rm-ic">🚶</span><b id="rbT-foot">…</b><small id="rbD-foot"></small></button><button type="button" data-rm="bike" title="Велосипед" aria-label="Велосипед"><span class="rm-ic">🚲</span><b id="rbT-bike">…</b><small id="rbD-bike"></small></button></div><div id="rbInfo"></div><div id="rbLegend" hidden><span class="lg" style="background:#1e6bff"></span>Жаңа (қауіпсіз) <span class="lg dash"></span>Ескі (мәселелі)</div><button type="button" id="rbGo" class="rb-go" hidden>▶ Бағытты бастау</button></div>
+  <div class="route-bar info-card" id="infoCard" hidden role="dialog"><div class="rb-top"><strong id="icTitle"></strong><button type="button" id="icClose" aria-label="Жабу">✕</button></div><div id="icText"></div><button type="button" class="rb-go" id="icRoute">Осы жерге маршрут</button></div>
+  <div class="nav-ui" id="navBar" hidden>
+    <div class="nav-topwrap">
+      <div class="nav-top" role="status" aria-live="polite"><div class="nt-icon" id="nbIcon"></div><div class="nt-body"><div class="nb-dist" id="nbDist"></div><strong id="nbText"></strong><small id="nbNext"></small></div></div>
+      <div class="nav-warn" id="navWarn" hidden role="alert"></div>
+    </div>
+    <div class="nav-bottom">
+      <div class="nb-stats"><div><b id="nbRem">—</b><small>қалды</small></div><div><b id="nbEta">—</b><small>уақыт</small></div><div><b id="nbArr">—</b><small>келу</small></div></div>
+      <div class="nb-foot"><span id="nbRest"></span><span id="nbDemo"></span><button type="button" id="nbVoice" aria-label="Дыбыс">🔇</button><button type="button" id="nbStop">Аяқтау</button></div>
+    </div>
+  </div>
 
   <div class="overlay" id="overlay" hidden>
     <div class="qadam-modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
@@ -423,7 +545,8 @@ var MODES = { '2D': { pitch: 0, bearing: 0 }, '3D': { pitch: 58, bearing: -24 } 
 var PLACES = [
   { name: 'Қызылорда орталығы', coordinates: KYZ },
   { name: 'Сырдария жағалауы', coordinates: [65.482, 44.836] },
-  { name: 'Теміржол вокзалы', coordinates: [65.527, 44.852] }
+  { name: 'Теміржол вокзалы', coordinates: [65.527, 44.852] },
+  { name: 'Қалалық саябақ', coordinates: [65.5135, 44.8414], demo: true }
 ];
 var MARKERS = [
   { coordinates: [65.494, 44.853], type: 'closure', icon: '!', title: 'Жол жабық', detail: 'Үлгі белгі · жолдың жабылуы' },
@@ -431,7 +554,7 @@ var MARKERS = [
   { coordinates: [65.514, 44.854], type: 'transport', icon: '▣', title: 'Қоғамдық көлік', detail: 'Үлгі белгі · аялдама' },
   { coordinates: [65.486, 44.845], type: 'place', icon: '+', title: 'Қала нысаны', detail: 'Үлгі белгі · таңдаулы орын' }
 ];
-var TITLES = { profile: 'Менің профилім', notifications: 'Хабарламалар', navigator: 'Навигатор', report: 'Жол мәселесін хабарлау', cashback: 'Кэшбек', transport: 'Қоғамдық көлік', taxi: 'Такси бағасы', requests: 'Менің өтінімдерім', request: 'Өтінім мәліметі', sent: 'Өтінім жіберілді', scan: 'QR сканер' };
+var TITLES = { profile: 'Менің профилім', notifications: 'Хабарламалар', navigator: 'Навигатор', report: 'Жол мәселесін хабарлау', cashback: 'Кэшбек', transport: 'Қоғамдық көлік', taxi: 'Такси', requests: 'Менің өтінімдерім', request: 'Өтінім мәліметі', sent: 'Өтінім жіберілді', scan: 'QR сканер' };
 
 var state = { picking: false, pickFor: 'report', mode: '2D', style: 'neon', destination: null, panel: null, reqId: null, photo: '', reportText: '', reportType: 'Жол шұңқыры', taxiDest: '', stream: null };
 
@@ -562,7 +685,7 @@ $('navHome').addEventListener('click', function () { stopPicking(); closePanel()
 
 /* ---------- Картадан орын таңдау (жалоба үшін) ---------- */
 var pickBar = $('pickBar');
-function startPicking(target) { state.pickFor = target || 'report'; state.picking = true; pickBar.hidden = false; setFull(true); }
+function startPicking(target) { clearRoute(); state.pickFor = target || 'report'; state.picking = true; pickBar.hidden = false; setFull(true); }
 function stopPicking() { state.picking = false; pickBar.hidden = true; }
 function finishPicking(reopen) { stopPicking(); if (reopen) openPanel(state.pickFor || 'report'); }
 $('pickCancel').addEventListener('click', function () { finishPicking(true); });
@@ -574,7 +697,7 @@ function stopCamera() { if (state.stream) { state.stream.getTracks().forEach(fun
 function closePanel() { stopCamera(); state.panel = null; overlay.hidden = true; }
 function openPanel(p) {
   if (state.picking) stopPicking();
-  stopCamera(); state.panel = p; feedback(''); document.querySelector('.qadam-modal').classList.toggle('modal-sent', p === 'sent');
+  stopCamera(); state.panel = p; feedback(''); document.querySelector('.qadam-modal').classList.toggle('modal-sent', p === 'sent'); document.querySelector('.qadam-modal').classList.toggle('modal-taxi', p === 'taxi'); overlay.classList.toggle('ov-taxi', p === 'taxi');
   $('mTitle').textContent = TITLES[p];
   navRemote = []; navSeq++;
   $('mDesc').textContent = p === 'report' ? 'Картадан орынды таңдап, мәселені сипаттаңыз.' : p === 'navigator' ? 'Орынды іздеңіз немесе картадан таңдаңыз.' : 'QADAM · Қызылорда';
@@ -678,6 +801,303 @@ function navSearch(q) {
     });
   }, 250);
 }
+/* ---------- Маршрут: мәселелі жерлерден аулақ болу ---------- */
+var routeMode = 'car', routeSeq = 0;
+function problemPoints() {
+  var pts = MARKERS.filter(function (m) { return m.type === 'closure' || m.type === 'work'; }).map(function (m) { return { c: m.coordinates, r: m.type === 'closure' ? 130 : 110, t: m.title }; });
+  var last = STATUSES.length - 1, kinds = { 'Жол шұңқыры': 60, 'Жол жабық': 130, 'Жол жұмысы': 110 };
+  loadReqs().forEach(function (q) { if (q.coordinates && kinds[q.type] && (q.step || 0) < last) pts.push({ c: q.coordinates, r: kinds[q.type], t: q.type }); });
+  return pts;
+}
+function mDist(a, b) { var k = 111320, dx = (a[0] - b[0]) * k * Math.cos(a[1] * Math.PI / 180), dy = (a[1] - b[1]) * k; return Math.sqrt(dx * dx + dy * dy); }
+function segDist(p, a, b) {
+  var k = 111320, c = Math.cos(p[1] * Math.PI / 180), ax = (a[0] - p[0]) * k * c, ay = (a[1] - p[1]) * k, bx = (b[0] - p[0]) * k * c, by = (b[1] - p[1]) * k;
+  var dx = bx - ax, dy = by - ay, l = dx * dx + dy * dy, t = l ? Math.max(0, Math.min(1, -(ax * dx + ay * dy) / l)) : 0, x = ax + t * dx, y = ay + t * dy;
+  return Math.sqrt(x * x + y * y);
+}
+function routeHits(cs, probs) { return probs.filter(function (p) { for (var i = 1; i < cs.length; i++) if (segDist(p.c, cs[i - 1], cs[i]) < p.r) return true; return false; }); }
+function osrm(pts, mode) {
+  var cs = pts.map(function (p) { return p[0].toFixed(6) + ',' + p[1].toFixed(6); }).join(';'), q = '?overview=full&geometries=geojson&alternatives=true&steps=true';
+  var urls = ['https://routing.openstreetmap.de/routed-' + mode + '/route/v1/driving/' + cs + q];
+  if (mode === 'car') urls.push('https://router.project-osrm.org/route/v1/driving/' + cs + q);
+  function go(i) {
+    return fetch(urls[i]).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { if (!j.routes || !j.routes.length) throw 0; return j.routes; })
+      .catch(function (e) { if (i + 1 < urls.length) return go(i + 1); throw e; });
+  }
+  return go(0);
+}
+function better(a, b) { return !b || a.hits.length < b.hits.length || (a.hits.length === b.hits.length && a.r.duration < b.r.duration); }
+function bestOf(routes, probs) { var b = null; routes.forEach(function (r) { var o = { r: r, hits: routeHits(r.geometry.coordinates, probs) }; if (better(o, b)) b = o; }); return b; }
+function buildSafeRoute(a, b, mode, probs, demo) {
+  return osrm([a, b], mode).then(function (rs) {
+    if (demo) { var dc = rs[0].geometry.coordinates; probs.push({ c: dc[Math.floor(dc.length / 2)], r: 110, t: 'Жол жұмысы (демо)' }); } // демо: тура жолдың дәл ортасына мәселе қойылады
+    var direct = routeHits(rs[0].geometry.coordinates, probs).length, old = rs[0].geometry.coordinates, best = bestOf(rs, probs), vias = [], round = 0;
+    function step() {
+      if (!best.hits.length || round++ >= 3) return { best: best, direct: direct, old: old };
+      var h = best.hits[0], cs = best.r.geometry.coordinates, ci = 1, cd = 1e9, i, d;
+      for (i = 1; i < cs.length; i++) { d = segDist(h.c, cs[i - 1], cs[i]); if (d < cd) { cd = d; ci = i; } }
+      var cl = Math.cos(h.c[1] * Math.PI / 180), dx = (cs[ci][0] - cs[ci - 1][0]) * cl, dy = cs[ci][1] - cs[ci - 1][1], n = Math.sqrt(dx * dx + dy * dy) || 1;
+      var off = (h.r + 160) / 111320, px = -dy / n, py = dx / n;
+      return Promise.all([1, -1].map(function (sg) {
+        var v = [h.c[0] + sg * px * off / cl, h.c[1] + sg * py * off], nv = vias.concat([v]).sort(function (x, y) { return mDist(a, x) - mDist(a, y); });
+        return osrm([a].concat(nv, [b]), mode).then(function (r2) { var o = bestOf(r2, probs); o.vias = nv; return o; }).catch(function () { return null; });
+      })).then(function (os) {
+        var nb = null; os.forEach(function (o) { if (o && better(o, nb)) nb = o; });
+        if (!nb || nb.hits.length >= best.hits.length) return { best: best, direct: direct, old: old };
+        best = nb; vias = nb.vias; return step();
+      });
+    }
+    return step();
+  });
+}
+function getStart() {
+  return new Promise(function (res) {
+    var fb = { c: KYZ, own: false };
+    if (!navigator.geolocation) return res(fb);
+    navigator.geolocation.getCurrentPosition(function (p) {
+      var c = [p.coords.longitude, p.coords.latitude];
+      res(c[0] > 65.2 && c[0] < 65.8 && c[1] > 44.7 && c[1] < 45.0 ? { c: c, own: true } : fb);
+    }, function () { res(fb); }, { timeout: 5000, maximumAge: 60000 });
+  });
+}
+var MOD = { 'left': 'Солға бұрылыңыз', 'right': 'Оңға бұрылыңыз', 'slight left': 'Солға сәл бұрылыңыз', 'slight right': 'Оңға сәл бұрылыңыз', 'sharp left': 'Солға күрт бұрылыңыз', 'sharp right': 'Оңға күрт бұрылыңыз', 'straight': 'Түзу жүріңіз', 'uturn': 'Кері бұрылыңыз' };
+var ARR = { 'left': '↰', 'right': '↱', 'slight left': '↖', 'slight right': '↗', 'sharp left': '↰', 'sharp right': '↱', 'straight': '↑', 'uturn': '↶' };
+function maneuverText(m, name) {
+  var t = m.type, md = m.modifier, x;
+  if (t === 'arrive') x = 'Межелі жерге келдіңіз';
+  else if (t === 'depart') x = 'Жолға шығыңыз';
+  else if (t === 'roundabout' || t === 'rotary' || t === 'roundabout turn') x = 'Айналма жолда ' + (m.exit ? m.exit + '-шығуға' : 'керекті шығуға') + ' шығыңыз';
+  else if (t === 'fork') x = (md && md.indexOf('left') !== -1 ? 'Айырықта солға' : 'Айырықта оңға') + ' ұстаңыз';
+  else if (t === 'end of road') x = 'Жол соңында ' + (MOD[md] || 'бұрылыңыз').toLocaleLowerCase();
+  else if (t === 'merge' || t === 'on ramp') x = 'Жолға қосылыңыз';
+  else x = MOD[md] || 'Түзу жүріңіз';
+  return x + (name && t !== 'arrive' ? ' · ' + name : '');
+}
+function maneuverIcon(m) { return m.type === 'arrive' ? '⚑' : /roundabout|rotary/.test(m.type) ? '⟳' : (ARR[m.modifier] || '↑'); }
+function maneuverKind(m) {
+  var t = m.type, md = m.modifier || '';
+  if (t === 'arrive') return 'arrive';
+  if (t === 'depart') return 'depart';
+  if (/roundabout|rotary/.test(t)) return 'round';
+  if (md === 'uturn') return 'uturn';
+  if (t === 'fork') return md.indexOf('left') !== -1 ? 'slight-left' : 'slight-right';
+  if (md === 'left' || md === 'right' || md === 'slight left' || md === 'slight right' || md === 'sharp left' || md === 'sharp right') return md.replace(' ', '-');
+  return 'straight';
+}
+function maneuverPhrase(m) {
+  var t = m.type;
+  if (t === 'arrive') return 'межелі жерге жетесіз';
+  if (t === 'depart') return 'жолға шығыңыз';
+  var x = maneuverText(m, ''); return x.charAt(0).toLocaleLowerCase() + x.slice(1);
+}
+function routeSteps(r) {
+  var out = [], legs = r.legs || [];
+  legs.forEach(function (lg, li) {
+    (lg.steps || []).forEach(function (st) {
+      var m = st.maneuver || {};
+      if (!m.location || (li > 0 && m.type === 'depart') || (li < legs.length - 1 && m.type === 'arrive')) return;
+      out.push({ loc: m.location, text: maneuverText(m, st.name), icon: maneuverIcon(m), dist: st.distance || 0, kind: maneuverKind(m), phrase: maneuverPhrase(m), name: m.type === 'arrive' ? '' : (st.name || '') });
+    });
+  });
+  return out;
+}
+function fmtDist(m) { return m < 1000 ? Math.max(10, Math.round(m / 10) * 10) + ' м' : (m / 1000).toFixed(1) + ' км'; }
+var lastRoute = null, routeCache = null;
+function fmtMin(sec) { var mn = Math.max(1, Math.round(sec / 60)); return mn < 60 ? mn + ' мин' : Math.floor(mn / 60) + ' сағ' + (mn % 60 ? ' ' + mn % 60 + ' мин' : ''); }
+function busEst(r) { return { dist: r.distance, dur: r.distance / 5 + 420 }; } // шамамен: 18 км/сағ + 7 мин күту
+function fillMode(m) {
+  var e = routeCache[m], T = function (k, t, d) { $('rbT-' + k).textContent = t; $('rbD-' + k).textContent = d; };
+  if (!e) return;
+  if (e.fail) { T(m, '—', ''); if (m === 'car') T('bus', '—', ''); return; }
+  var r = e.o.best.r; T(m, fmtMin(r.duration), (r.distance / 1000).toFixed(1) + ' км');
+  if (m === 'car') { var b = busEst(r); T('bus', '~' + fmtMin(b.dur), (b.dist / 1000).toFixed(1) + ' км'); }
+}
+function renderMode(m) {
+  var C = routeCache, info = $('rbInfo'), go = $('rbGo'), bus = m === 'bus', e = C[bus ? 'car' : m];
+  $('routeBar').querySelectorAll('[data-rm]').forEach(function (b) { b.classList.toggle('active', b.dataset.rm === m); });
+  lastRoute = null; go.hidden = true; $('rbLegend').hidden = true;
+  if (!e) { info.textContent = 'Маршрут құрылуда…'; return; }
+  if (e.fail) { info.textContent = 'Бұл түр бойынша маршрут табылмады. Интернетті тексеріңіз.'; if (window.cityMap && window.cityMap.clearRoute) window.cityMap.clearRoute(); return; }
+  var o = e.o, r = o.best.r, left = o.best.hits.length, names = o.best.hits.map(function (h) { return h.t; }).join(', '), steps = routeSteps(r), showOld = o.direct > left, dest = C.dest, st = C.st;
+  var est = bus ? busEst(r) : { dist: r.distance, dur: r.duration };
+  var line = (est.dist / 1000).toFixed(1) + ' км · ' + (bus ? '~' : '') + fmtMin(est.dur) + (st.own ? '' : ' · бастау: Қызылорда орталығы');
+  var res = left ? '<span class="rb-warn">Жолда ' + left + ' мәселелі жер қалды: ' + esc(names) + '</span>'
+    : '<span class="rb-ok">' + (o.direct ? (dest.demo ? 'Демо: тура жолдың ортасында жол жұмысы бар — маршрут оны айналып өтті' : o.direct + ' мәселелі жерден аулақ айналып өтті') : 'Жолда мәселелі жер жоқ') + '</span>';
+  info.innerHTML = line + '<br>' + res + (bus ? '<br><small>Автобус уақыты — шамамен (кесте мен аялдама деректері жоқ). Картада көлік жолы көрсетілген.</small>' : '');
+  if (!bus) lastRoute = { coords: r.geometry.coordinates, steps: steps, dist: r.distance, dur: r.duration, own: st.own, dest: dest };
+  $('rbLegend').hidden = !showOld; go.hidden = bus || !steps.length;
+  if (window.cityMap && window.cityMap.drawRoute) window.cityMap.drawRoute(r.geometry.coordinates, e.probs, showOld ? o.old : null);
+}
+function startRoute(dest, auto) {
+  if (!dest) return;
+  hideInfo(); stopNav(true);
+  var seq = ++routeSeq;
+  routeCache = { dest: dest, st: null };
+  $('routeBar').hidden = false; $('rbTitle').textContent = 'Маршрут: ' + placeLabel(dest);
+  ['car', 'bus', 'foot', 'bike'].forEach(function (m) { $('rbT-' + m).textContent = '…'; $('rbD-' + m).textContent = ''; });
+  renderMode(routeMode); setFull(true);
+  getStart().then(function (st) {
+    if (seq !== routeSeq) return; routeCache.st = st;
+    ['car', 'foot', 'bike'].forEach(function (m) {
+      var probs = problemPoints();
+      function done(v) {
+        if (seq !== routeSeq) return; routeCache[m] = v; fillMode(m);
+        if (m === routeMode || (routeMode === 'bus' && m === 'car')) { renderMode(routeMode); if (auto && !v.fail && m === routeMode) startNav(); }
+      }
+      buildSafeRoute(st.c, dest.coordinates, m, probs, dest.demo).then(function (o) { done({ o: o, probs: probs }); }).catch(function () { done({ fail: true }); });
+    });
+  });
+}
+/* ---------- Жолға шығу: нақты GPS бойынша бұрылыс нұсқаулары ---------- */
+var nav = null, navVoice = false, navWatch = null;
+function navSay(t) {
+  if (!navVoice || !window.speechSynthesis) return;
+  try { speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(t); u.lang = 'kk-KZ'; speechSynthesis.speak(u); } catch (e) {}
+}
+function navClearWatch() { if (navWatch != null && navigator.geolocation) { try { navigator.geolocation.clearWatch(navWatch); } catch (e) {} } navWatch = null; }
+function navWarn(t) { var w = $('navWarn'); w.textContent = t || ''; w.hidden = !t; }
+function cap(x) { return x ? x.charAt(0).toLocaleUpperCase() + x.slice(1) : x; }
+function pad2(n) { return (n < 10 ? '0' : '') + n; }
+function bearingDeg(a, b) { var y = (b[0] - a[0]) * Math.cos(a[1] * Math.PI / 180), x = b[1] - a[1]; return (Math.atan2(y, x) * 180 / Math.PI + 360) % 360; }
+/* үлкен бағыт белгішелері (SVG) */
+function navIcon(kind) {
+  var P = {
+    'straight': '<path d="M24 43V9M12 21l12-12 12 12"/>',
+    'left': '<path d="M35 43V28q0-10-10-10H12M20 9l-9 9 9 9"/>',
+    'right': '<g transform="translate(48 0) scale(-1 1)"><path d="M35 43V28q0-10-10-10H12M20 9l-9 9 9 9"/></g>',
+    'slight-left': '<g transform="rotate(-40 24 30)"><path d="M24 44V9M12 21l12-12 12 12"/></g>',
+    'slight-right': '<g transform="rotate(40 24 30)"><path d="M24 44V9M12 21l12-12 12 12"/></g>',
+    'sharp-left': '<g transform="rotate(-125 24 26)"><path d="M24 42V10M12 22l12-12 12 12"/></g>',
+    'sharp-right': '<g transform="rotate(125 24 26)"><path d="M24 42V10M12 22l12-12 12 12"/></g>',
+    'uturn': '<path d="M12 43V20a12 12 0 0 1 24 0v15M27 27l9 9 9-9"/>',
+    'round': '<circle cx="24" cy="29" r="9"/><path d="M24 44v-6M24 20V6M17 13l7-7 7 7"/>',
+    'arrive': '<path d="M14 43V7" /><path d="M14 9h22l-6 8 6 8H14z" fill="#fff"/>',
+    'depart': '<path d="M24 43V9M12 21l12-12 12 12"/>'
+  };
+  return '<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (P[kind] || P.straight) + '</svg>';
+}
+function stopNav(silent) {
+  var N = nav; navClearWatch(); if (!N) return;
+  clearInterval(N.ti); clearTimeout(N.dt); nav = null; if (window.speechSynthesis) try { speechSynthesis.cancel(); } catch (e) {}
+  $('navBar').hidden = true; navWarn('');
+  if (window.cityMap) { if (window.cityMap.clearPos) window.cityMap.clearPos(); if (window.cityMap.setNext) window.cityMap.setNext(null); }
+  if (!silent && lastRoute) $('routeBar').hidden = false;
+}
+function clearRoute() { routeSeq++; routeCache = null; stopNav(true); $('navBar').hidden = true; $('routeBar').hidden = true; lastRoute = null; if (window.cityMap && window.cityMap.clearRoute) window.cityMap.clearRoute(); }
+$('rbClose').addEventListener('click', clearRoute);
+/* маршрут геометриясына проекция: сызық бойымен жүрген жол (along) және ауытқу (d) */
+function navProject(coords, cum, p, from, all) {
+  var best = { d: 1e12, seg: 1, along: 0 }, lo = all ? 1 : Math.max(1, from - 2), hi = all ? coords.length - 1 : Math.min(coords.length - 1, from + 80), j, d;
+  for (j = lo; j <= hi; j++) { d = segDist(p, coords[j - 1], coords[j]); if (d < best.d) { best.d = d; best.seg = j; } }
+  var a = coords[best.seg - 1], b = coords[best.seg], k = 111320, c = Math.cos(p[1] * Math.PI / 180);
+  var ax = (a[0] - p[0]) * k * c, ay = (a[1] - p[1]) * k, bx = (b[0] - p[0]) * k * c, by = (b[1] - p[1]) * k, dx = bx - ax, dy = by - ay, l = dx * dx + dy * dy;
+  var t = l ? Math.max(0, Math.min(1, -(ax * dx + ay * dy) / l)) : 0;
+  best.along = cum[best.seg - 1] + t * (cum[best.seg] - cum[best.seg - 1]); return best;
+}
+function navPrepare(R) {
+  var cum = [0], i; for (i = 1; i < R.coords.length; i++) cum.push(cum[i - 1] + mDist(R.coords[i - 1], R.coords[i]));
+  var at = R.steps.map(function (st) { return navProject(R.coords, cum, st.loc, 0, true).along; });
+  for (i = 1; i < at.length; i++) if (at[i] < at[i - 1]) at[i] = at[i - 1];
+  return { cum: cum, total: cum[cum.length - 1], at: at };
+}
+function navDone() {
+  var N = nav; if (!N || N.done) return; N.done = true; clearInterval(N.ti); navClearWatch();
+  $('nbIcon').innerHTML = navIcon('arrive'); $('nbDist').textContent = ''; $('nbText').textContent = 'Сіз межелі жерге жеттіңіз'; $('nbNext').textContent = '';
+  $('nbRem').textContent = '0 м'; $('nbEta').textContent = '—'; navWarn(''); navSay('Сіз межелі жерге жеттіңіз');
+  if (window.cityMap && window.cityMap.setNext) window.cityMap.setNext(null);
+  N.dt = setTimeout(function () { if (nav === N) stopNav(); }, 5000);
+}
+function navUpdate(pos, hd, acc, rel) {
+  var N = nav; if (!N || N.done) return;
+  var R = N.R, G = N.G, pr = navProject(R.coords, G.cum, pos, N.seg, false), i, u = -1;
+  if (pr.d > 60) { var g = navProject(R.coords, G.cum, pos, 0, true); if (g.d < pr.d) pr = g; }
+  N.seg = pr.seg;
+  var along = pr.along, rest = Math.max(0, G.total - along);
+  if (window.cityMap && window.cityMap.setPos) window.cityMap.setPos(pos, hd, acc, rel, N.demo);
+  /* маршруттан ауытқуды тексеру (тек нақты GPS) */
+  if (!N.demo && acc <= 120) {
+    if (pr.d > Math.max(50, acc * 1.5)) { if (++N.off >= 3) navReroute(N, pos); } else { N.off = 0; if (N.warnOff) { N.warnOff = false; navWarn(''); } }
+  }
+  if (rest < 30) return navDone();
+  for (i = 0; i < R.steps.length; i++) { if (R.steps[i].kind === 'depart') continue; if (G.at[i] > along + 8) { u = i; break; } }
+  if (u < 0) u = R.steps.length - 1;
+  var st = R.steps[u], d = Math.max(0, G.at[u] - along), far = d > 400 && st.kind !== 'arrive', nx = R.steps[u + 1];
+  $('nbIcon').innerHTML = navIcon(far ? 'straight' : st.kind);
+  $('nbDist').textContent = fmtDist(d);
+  $('nbText').textContent = far ? 'Тура жүріңіз' : cap(st.phrase) + (st.name ? ' · ' + st.name : '');
+  $('nbNext').textContent = far ? 'Келесі: ' + fmtDist(d) + ' кейін ' + st.phrase : (nx ? 'Содан кейін: ' + nx.text : '');
+  if (window.cityMap && window.cityMap.setNext) window.cityMap.setNext(st.loc);
+  var sec = R.dur * Math.min(1, rest / (G.total || 1)), arr = new Date(Date.now() + sec * 1000);
+  $('nbRem').textContent = fmtDist(rest); $('nbEta').textContent = fmtMin(sec); $('nbArr').textContent = pad2(arr.getHours()) + ':' + pad2(arr.getMinutes());
+  if (!N.demo) $('nbRest').textContent = (rel ? '' : 'Бағыт қозғалған соң анықталады · ') + '📡 ±' + Math.round(acc) + ' м';
+  var key = u + (d < 80 ? ':n' : d < 320 ? ':m' : ':f');
+  if (!N.said[key] && (d < 320 || !N.said.first)) { N.said[key] = 1; N.said.first = 1; navSay(far ? 'Тура жүріңіз' : (d < 60 ? cap(st.phrase) : fmtDist(d) + ' кейін ' + st.phrase)); }
+}
+/* бағыттан шыққанда — тек нақты маршрут қызметі жауап берсе ғана қайта есептеледі */
+function navReroute(N, pos) {
+  if (N.rr || Date.now() - (N.rrAt || 0) < 15000) return;
+  N.rr = true; N.warnOff = true; navWarn('Бағыттан шықтыңыз · маршрут қайта есептелуде…');
+  var probs = problemPoints();
+  buildSafeRoute(pos, N.R.dest.coordinates, routeMode, probs, false).then(function (o) {
+    if (nav !== N) return;
+    var r = o.best.r, steps = routeSteps(r); if (!steps.length) throw 0;
+    var R = { coords: r.geometry.coordinates, steps: steps, dist: r.distance, dur: r.duration, own: true, dest: N.R.dest };
+    N.R = lastRoute = R; N.G = navPrepare(R); N.seg = 1; N.off = 0; N.said = {}; N.warnOff = false; navWarn('');
+    if (window.cityMap && window.cityMap.drawRoute) window.cityMap.drawRoute(R.coords, probs, null, true);
+    navSay('Маршрут жаңартылды');
+  }).catch(function () {
+    if (nav !== N) return; navWarn('Қайта есептеу мүмкін емес: маршрут қызметі жауап бермейді. Ескі бағытқа оралыңыз.');
+  }).then(function () { N.rr = false; N.rrAt = Date.now(); });
+}
+/* ДЕМО: нақты GPS емес — маршрут бойымен модельденген қозғалыс (ашық белгіленеді) */
+function navSim(N) {
+  var c = N.R.coords, cum = N.G.cum, s = 0;
+  N.ti = setInterval(function () {
+    if (nav !== N || N.done) return;
+    s += 8; if (s >= N.G.total) return navDone();
+    var i = 1; while (cum[i] < s) i++;
+    var a = c[i - 1], b = c[i], t = (s - cum[i - 1]) / ((cum[i] - cum[i - 1]) || 1);
+    navUpdate([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], bearingDeg(a, b), 10, true);
+  }, 250);
+}
+function startNav() {
+  var R = lastRoute; if (!R || !R.steps.length) return;
+  stopNav(true);
+  var N = nav = { R: R, G: navPrepare(R), seg: 1, off: 0, said: {}, demo: !R.own, ti: null, dt: null, last: null, hd: null, rr: false, rrAt: 0, fixAt: 0 };
+  $('routeBar').hidden = true; $('navBar').hidden = false;
+  $('nbIcon').innerHTML = navIcon('straight'); $('nbDist').textContent = ''; $('nbNext').textContent = '';
+  $('nbRem').textContent = fmtDist(R.dist); $('nbEta').textContent = fmtMin(R.dur); $('nbArr').textContent = '—'; $('nbRest').textContent = '';
+  if (N.demo) {
+    $('nbText').textContent = 'Демо режим'; $('nbDemo').textContent = 'ДЕМО · нақты GPS емес';
+    navWarn('Демо режим: орныңыз Қызылорда ішінде анықталмады, сондықтан бағыт қала орталығынан көрсетіледі. Бұл нақты навигация емес — маршрут бойымен модельденген қозғалыс.');
+    navSim(N); return;
+  }
+  $('nbDemo').textContent = ''; $('nbText').textContent = 'GPS сигналы күтілуде…'; navWarn('');
+  if (!navigator.geolocation) { navWarn('Бұл құрылғыда геолокация қолжетімсіз — навигация жұмыс істемейді.'); return; }
+  navSay(R.steps[Math.min(1, R.steps.length - 1)].text);
+  navWatch = navigator.geolocation.watchPosition(function (p) {
+    if (nav !== N) return;
+    var c = p.coords, pos = [c.longitude, c.latitude], acc = c.accuracy || 30, rel = false;
+    N.fixAt = Date.now(); navWarn(acc > 60 ? 'GPS дәлдігі төмен (±' + Math.round(acc) + ' м)' : (N.warnOff ? $('navWarn').textContent : ''));
+    if (typeof c.heading === 'number' && !isNaN(c.heading) && (c.speed == null || c.speed > 0.8)) { N.hd = c.heading; N.last = pos; rel = true; }
+    else if (N.last && mDist(N.last, pos) > Math.max(6, acc * 0.5)) { N.hd = bearingDeg(N.last, pos); N.last = pos; rel = true; }
+    else if (!N.last) N.last = pos;
+    navUpdate(pos, N.hd, acc, rel);
+  }, function (e) {
+    if (nav !== N) return;
+    if (e.code === 1) { navClearWatch(); $('nbText').textContent = 'Орын анықталмады'; navWarn('GPS-ке рұқсат берілмеген. Браузер баптауларынан орынды рұқсат етіңіз де, қайта бастаңыз.'); }
+    else if (e.code === 2) navWarn('GPS сигналы жоқ. Ашық жерге шығыңыз.');
+    else navWarn('GPS жауабы кешігуде…');
+  }, { enableHighAccuracy: true, maximumAge: 0, timeout: 20000 });
+  N.ti = setInterval(function () { if (nav === N && N.fixAt && Date.now() - N.fixAt > 12000) navWarn('GPS сигналы жоғалды…'); }, 4000);
+}
+$('rbGo').addEventListener('click', startNav);
+$('nbStop').addEventListener('click', function () { stopNav(); });
+$('nbVoice').addEventListener('click', function () { navVoice = !navVoice; $('nbVoice').textContent = navVoice ? '🔊' : '🔇'; if (!navVoice && window.speechSynthesis) try { speechSynthesis.cancel(); } catch (e) {} });
+$('routeBar').addEventListener('click', function (e) {
+  var b = e.target.closest('[data-rm]'); if (!b) return;
+  routeMode = b.dataset.rm; if (routeCache) renderMode(routeMode); else startRoute(state.destination);
+});
 /* ---------- Өтінімдерді құрылғыда сақтау ---------- */
 var REQ_KEY = 'qadam.requests.v1';
 function loadReqs() { try { var a = JSON.parse(localStorage.getItem(REQ_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
@@ -700,6 +1120,7 @@ function addRequest(req, photoUrl) {
     req.photo = photo || '';
     var list = loadReqs(); list.unshift(req);
     if (!saveReqs(list) && req.photo) { req.photo = ''; saveReqs(list); }
+    syncUserMarkers();
     if (photoUrl) URL.revokeObjectURL(photoUrl);
   }
   if (photoUrl) shrinkPhoto(photoUrl, commit); else commit('');
@@ -746,11 +1167,171 @@ function addCash(amount, title) {
   try { localStorage.setItem(CASH_KEY, JSON.stringify(l)); } catch (e) {}
 }
 function fmtMoney(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₸'; }
+/* ---------- Такси: мекенжай, тариф, тапсырыс (баға — шамамен, демо) ---------- */
+var TARIFFS = [
+  { id: 'eco', kind: 'ride', name: 'Эконом', ic: '🚕', sub: '4 орын', base: 400, km: 80, min: 10, minFare: 600 },
+  { id: 'comf', kind: 'ride', name: 'Комфорт', ic: '🚖', sub: 'Жайлы көлік', base: 550, km: 105, min: 14, minFare: 800 },
+  { id: 'biz', kind: 'ride', name: 'Бизнес', ic: '🚘', sub: 'Премиум', base: 900, km: 160, min: 22, minFare: 1400 },
+  { id: 'cargo', kind: 'deliv', name: 'Курьер', ic: '📦', sub: 'Құжат, сәлемдеме', base: 450, km: 90, min: 10, minFare: 700 },
+  { id: 'truck', kind: 'deliv', name: 'Жүк', ic: '🚚', sub: 'Үлкен жүк', base: 1500, km: 220, min: 25, minFare: 2500 }
+];
+var taxi = { from: null, to: null, q: null, kind: 'ride', sel: 'eco', pay: 'cash', phone: '', note: '', mode: 'form', active: 'to', list: [], seen: null, loading: false, seq: 0, qseq: 0, tm: null };
+function taxiPrice(t, q) { return Math.round(Math.max(t.minFare, t.base + t.km * q.dist / 1000 + t.min * q.dur / 60) / 10) * 10; }
+function taxiList() { return TARIFFS.filter(function (t) { return t.kind === taxi.kind; }); }
+function taxiTariff() { return TARIFFS.filter(function (t) { return t.id === taxi.sel; })[0] || taxiList()[0]; }
+function taxiSugShow(list) {
+  taxi.list = list; var el = $('tSug'); if (!el) return;
+  el.innerHTML = list.map(function (p, i) { return '<button type="button" data-tsug="' + i + '"><b>' + esc(p.name) + '</b>' + (p.sub ? '<small>' + esc(p.sub) + '</small>' : '') + '</button>'; }).join('');
+}
+function geoSearch(q, cb) {
+  var photon = 'https://photon.komoot.io/api/?limit=5&lat=44.848&lon=65.498&bbox=65.2,44.7,65.8,45.0&q=' + encodeURIComponent(q);
+  var nomi = 'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&accept-language=kk,ru&viewbox=65.2,45.0,65.8,44.7&bounded=1&q=' + encodeURIComponent(q);
+  fetch(photon).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { cb((j.features || []).map(photonLabel).filter(function (x) { return x.name; })); })
+    .catch(function () {
+      fetch(nomi).then(function (r) { return r.json(); }).then(function (arr) {
+        cb(arr.map(function (x) { var p = (x.display_name || '').split(','); return { name: p[0].trim(), sub: p.slice(1, 3).join(',').trim(), coordinates: [parseFloat(x.lon), parseFloat(x.lat)] }; }));
+      }).catch(function () { cb([]); });
+    });
+}
+function taxiSearch(q) {
+  var seq = ++taxi.seq, ql = q.trim().toLocaleLowerCase();
+  var loc = PLACES.filter(function (p) { return !ql || p.name.toLocaleLowerCase().indexOf(ql) !== -1; });
+  taxiSugShow(loc); clearTimeout(taxi.tm);
+  if (ql.length < 2) return;
+  taxi.tm = setTimeout(function () { geoSearch(q.trim(), function (arr) { if (seq === taxi.seq && state.panel === 'taxi') taxiSugShow(loc.concat(arr)); }); }, 250);
+}
+function taxiQuoteHTML() {
+  if (!taxi.to || !taxi.from) return '<p class="tx-hint">Қайдан және қайда барасыз — мекенжайды жазыңыз, тізімнен таңдаңыз немесе картадан белгілеңіз.</p>';
+  if (taxi.loading) return '<p class="tx-hint">Баға есептелуде…</p>';
+  var q = taxi.q; if (!q) return '';
+  if (q.dist < 150) return '<p class="tx-hint">Бастапқы және соңғы орын бір-біріне өте жақын.</p>';
+  var t = taxiTariff();
+  return '<div class="tx-meta"><span>' + (q.dist / 1000).toFixed(1) + ' км</span><span>~' + fmtMin(q.dur) + '</span></div>' +
+    '<div class="tx-cards">' + taxiList().map(function (x) {
+      return '<button type="button" class="tx-card' + (x.id === t.id ? ' on' : '') + '" data-tar="' + x.id + '"><b>' + x.name + '</b><strong>~' + fmtMoney(taxiPrice(x, q)) + '</strong><small>' + x.sub + '</small><span class="ic">' + x.ic + '</span></button>';
+    }).join('') + '</div>' +
+    '<p class="tx-note">Баға — шамамен' + (q.est ? ' (түзу сызық бойынша)' : '') + ': нақты такси қызметінің тарифтері қосылмаған. Тапсырыс — демо.</p>';
+}
+function taxiBarHTML() {
+  var q = taxi.q, ok = taxi.from && taxi.to && q && !taxi.loading && q.dist >= 150;
+  if (!ok) return '<button type="button" class="tx-go" disabled>' + (taxi.loading ? 'Баға есептелуде…' : 'Мекенжайды таңдаңыз') + '</button>';
+  var t = taxiTariff();
+  return '<button type="button" class="tx-go" data-t="order">' + (taxi.kind === 'deliv' ? 'Жеткізуге тапсырыс' : 'Такси шақыру') + ' · ~' + fmtMoney(taxiPrice(t, q)) + '</button>';
+}
+function taxiMapSVG(route) {
+  var base = '<svg viewBox="0 0 390 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="390" height="170" fill="#ece9e1"/>' +
+    '<path d="M-10 128 C 90 96, 150 150, 250 118 S 380 90, 410 104" stroke="#bcd9ee" stroke-width="22" fill="none"/>' +
+    '<rect x="26" y="20" width="84" height="52" rx="12" fill="#d3e6c8"/><rect x="286" y="26" width="70" height="46" rx="12" fill="#d3e6c8"/>' +
+    '<g stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"><path d="M0 84 H390"/><path d="M130 0 V170"/><path d="M260 0 V170"/><path d="M0 40 L390 60"/></g>' +
+    '<g stroke="#fff" stroke-width="3" fill="none"><path d="M60 0 V170"/><path d="M200 0 V170"/><path d="M330 0 V170"/><path d="M0 14 H390"/></g>';
+  if (route) return base + '<path d="M98 108 C 150 60, 210 100, 292 46" stroke="#21201f" stroke-width="4.5" fill="none" stroke-linecap="round"/><circle cx="98" cy="108" r="8" fill="#fff" stroke="#21201f" stroke-width="4"/><rect x="284" y="38" width="16" height="16" rx="4" fill="#FFD21F" stroke="#21201f" stroke-width="3.5"/></svg>';
+  return base + '<circle cx="195" cy="84" r="16" fill="#FFD21F" opacity=".35"/><circle cx="195" cy="84" r="8" fill="#FFD21F" stroke="#21201f" stroke-width="3.5"/></svg>';
+}
+function taxiRender() { if (state.panel === 'taxi') mBody.innerHTML = taxiHTML(); }
+function taxiQuoteRender() { var el = $('tQuote'); if (el && state.panel === 'taxi') { el.innerHTML = taxiQuoteHTML(); var bar = $('tBar'); if (bar) bar.innerHTML = taxiBarHTML(); } }
+function taxiQuote() {
+  taxi.q = null; if (!taxi.from || !taxi.to) { taxiQuoteRender(); return; }
+  var seq = ++taxi.qseq, f = taxi.from, t = taxi.to; taxi.loading = true; taxiQuoteRender();
+  osrm([f.coordinates, t.coordinates], 'car').then(function (rs) { return { dist: rs[0].distance, dur: rs[0].duration, est: false }; })
+    .catch(function () { var d = mDist(f.coordinates, t.coordinates) * 1.3; return { dist: d, dur: d / 8, est: true }; })
+    .then(function (q) { if (seq !== taxi.qseq) return; taxi.loading = false; taxi.q = q; taxiQuoteRender(); });
+}
+function taxiHTML() {
+  if (!taxi.from) taxi.from = { name: PLACES[0].name, coordinates: PLACES[0].coordinates };
+  if (state.destination && state.destination !== taxi.seen) { taxi.to = state.destination; taxi.seen = state.destination; taxi.q = null; }
+  var nm = function (p) { return p ? esc(placeLabel(p)) : ''; };
+  var dv = taxi.kind === 'deliv';
+  if (taxi.mode === 'ordered' && taxi.q) {
+    var t = taxiTariff();
+    return '<div class="tx-screen"><div class="tx-map">' + taxiMapSVG(true) + '</div><div class="tx-sheet"><div class="tx-scroll"><div class="tx-done"><div class="tx-ok">✓</div><strong>' + (dv ? 'Жеткізу тапсырысы қабылданды' : 'Тапсырыс қабылданды') + '</strong>' +
+      '<div class="tx-card-info"><span>📍 ' + nm(taxi.from) + '</span><span>🏁 ' + nm(taxi.to) + '</span></div>' +
+      '<div class="tx-card-info"><span>' + t.ic + ' ' + t.name + ' · ~' + fmtMoney(taxiPrice(t, taxi.q)) + ' · ' + (taxi.q.dist / 1000).toFixed(1) + ' км</span><span>' + (taxi.pay === 'card' ? '💳 Карта' : '💵 Қолма-қол') + (dv && taxi.phone ? ' · 📞 ' + esc(taxi.phone) : '') + '</span></div>' +
+      '<p class="tx-note">Демо: нақты такси қызметі әлі қосылмаған, сондықтан жүргізуші іздеу жүрмейді және ақша алынбайды.</p></div></div>' +
+      '<div class="tx-bar"><button type="button" class="tx-go" data-t="new">Жаңа тапсырыс</button></div></div></div>';
+  }
+  taxi.mode = 'form';
+  if (taxi.from && taxi.to && !taxi.q && !taxi.loading) setTimeout(taxiQuote, 0);
+  return '<div class="tx-screen"><div class="tx-map">' + taxiMapSVG(!!(taxi.from && taxi.to)) + '</div><div class="tx-sheet"><div class="tx-scroll">' +
+    '<div class="tx-tabs"><button type="button" class="' + (dv ? '' : 'on') + '" data-t="kind" data-v="ride">🚕 Такси</button><button type="button" class="' + (dv ? 'on' : '') + '" data-t="kind" data-v="deliv">📦 Жеткізу</button></div>' +
+    '<div class="tx-route"><div class="tx-dots"><i></i><b></b><i class="d"></i></div><div class="tx-fields">' +
+    '<div class="tx-row"><input class="tx-in" id="tFrom" data-f="from" placeholder="' + (dv ? 'Қайдан алу?' : 'Қайдан?') + '" autocomplete="off" value="' + nm(taxi.from) + '"></div>' +
+    '<div class="tx-row"><input class="tx-in" id="tTo" data-f="to" placeholder="' + (dv ? 'Қайда жеткізу?' : 'Қайда барамыз?') + '" autocomplete="off" value="' + nm(taxi.to) + '"></div></div></div>' +
+    '<div class="tx-chips"><button type="button" data-t="loc">📍 Менің орным</button><button type="button" data-t="pick">🗺 Картадан таңдау</button><button type="button" data-t="swap">⇅ Ауыстыру</button></div>' +
+    '<div class="tx-sug" id="tSug"></div>' +
+    '<div class="tx" id="tQuote" style="display:flex;flex-direction:column;gap:12px">' + taxiQuoteHTML() + '</div>' +
+    '<div class="tx-opts">' +
+    (dv ? '<input class="tx-ex" data-x="phone" type="tel" placeholder="Алушының телефоны" autocomplete="off" value="' + esc(taxi.phone) + '">' : '') +
+    '<input class="tx-ex" data-x="note" placeholder="' + (dv ? 'Не жеткізіледі? (құжат, сәлемдеме…)' : 'Жүргізушіге пікір') + '" autocomplete="off" value="' + esc(taxi.note) + '">' +
+    '<div class="tx-pay"><button type="button" class="' + (taxi.pay === 'cash' ? 'on' : '') + '" data-t="pay" data-v="cash">💵 Қолма-қол</button><button type="button" class="' + (taxi.pay === 'card' ? 'on' : '') + '" data-t="pay" data-v="card">💳 Карта</button></div></div>' +
+    '</div><div class="tx-bar" id="tBar">' + taxiBarHTML() + '</div></div></div>';
+}
+function taxiClick(b) {
+  var t = b.dataset.t;
+  if (b.dataset.tar) { taxi.sel = b.dataset.tar; taxiQuoteRender(); }
+  else if (b.dataset.tsug !== undefined) {
+    var p = taxi.list[+b.dataset.tsug]; if (!p) return;
+    taxi[taxi.active] = { name: p.sub ? p.name + ', ' + p.sub : p.name, coordinates: p.coordinates };
+    taxi.q = null; taxiRender(); taxiQuote();
+  } else if (t === 'kind') { taxi.kind = b.dataset.v; taxi.sel = taxiList()[0].id; taxiRender(); }
+  else if (t === 'pay') { taxi.pay = b.dataset.v; taxiRender(); }
+  else if (t === 'swap') { var x = taxi.from; taxi.from = taxi.to; taxi.to = x; taxi.q = null; taxiRender(); taxiQuote(); }
+  else if (t === 'loc') {
+    getStart().then(function (st) {
+      taxi.from = { name: st.own ? 'Менің орным' : PLACES[0].name, coordinates: st.c }; taxi.q = null; taxiRender(); taxiQuote();
+      if (!st.own) feedback('Орныңыз Қызылордада емес немесе рұқсат жоқ — қала орталығы алынды.');
+    });
+  } else if (t === 'pick') { closePanel(); startPicking('taxi'); }
+  else if (t === 'order') { taxi.mode = 'ordered'; taxiRender(); }
+  else if (t === 'new') { taxi.mode = 'form'; taxi.to = null; taxi.q = null; taxi.phone = ''; taxi.note = ''; taxiRender(); }
+}
+/* ---------- Қадам санағыш (шагомер) ---------- */
+var STEP_KEY = 'qadam.steps.v1', STEP_GOAL = 15000, STEP_CASH = 300, stepSt = null, stepMode = 'none', stepOn = false, stepAvg = 9.8, stepLast = 0, stepHi = false, stepGot = false, stepTimer = null;
+function fmtNum(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+function todayStr() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+function loadSteps() { try { var o = JSON.parse(localStorage.getItem(STEP_KEY) || 'null'); if (o && o.date === todayStr()) return o; } catch (e) {} return { date: todayStr(), steps: 0, paid: false }; }
+function saveSteps() { try { localStorage.setItem(STEP_KEY, JSON.stringify(stepSt)); } catch (e) {} }
+function toast(t) { var m = $('locMsg'); m.textContent = t; m.hidden = false; clearTimeout(stepTimer); stepTimer = setTimeout(function () { m.hidden = true; }, 5000); }
+function stepRender() {
+  var c = $('stepChip'); if (!c) return;
+  c.style.setProperty('--p', Math.min(100, stepSt.steps / STEP_GOAL * 100) + '%');
+  $('stepTxt').textContent = (stepSt.paid ? '✓ ' : '') + fmtNum(stepSt.steps) + ' / ' + fmtNum(STEP_GOAL);
+}
+function addSteps(n) {
+  if (stepSt.date !== todayStr()) stepSt = loadSteps();
+  stepSt.steps += n;
+  if (!stepSt.paid && stepSt.steps >= STEP_GOAL) {
+    stepSt.paid = true; addCash(STEP_CASH, 'Қадам мақсаты: ' + fmtNum(STEP_GOAL) + ' қадам');
+    toast('Құттықтаймыз! ' + fmtNum(STEP_GOAL) + ' қадам орындалды: +' + fmtMoney(STEP_CASH) + ' кэшбек.');
+  }
+  saveSteps(); stepRender();
+}
+function onMotion(e) {
+  var a = e.accelerationIncludingGravity; if (!a || a.x == null) return;
+  stepGot = true;
+  var m = Math.sqrt(a.x * a.x + a.y * a.y + a.z * a.z), now = Date.now(), hi;
+  stepAvg = stepAvg * 0.96 + m * 0.04; hi = m - stepAvg > 1.8;
+  if (hi && !stepHi && now - stepLast > 320) { stepLast = now; addSteps(1); }
+  stepHi = hi;
+}
+function stepStart() {
+  if (stepOn) return; stepOn = true; stepMode = 'on'; stepGot = false;
+  window.addEventListener('devicemotion', onMotion); stepRender();
+  setTimeout(function () { if (!stepGot) { stepOn = false; window.removeEventListener('devicemotion', onMotion); stepMode = 'none'; stepRender(); } }, 3000);
+}
+$('stepChip').addEventListener('click', function () {
+  if (stepMode === 'ask') {
+    DeviceMotionEvent.requestPermission().then(function (r) { if (r === 'granted') stepStart(); else { stepMode = 'none'; stepRender(); toast('Қадам датчигіне рұқсат берілмеді.'); } }).catch(function () { stepMode = 'none'; stepRender(); });
+  } else if (stepMode === 'none') { addSteps(500); toast('Демо: +500 қадам. Бұл құрылғыда қадам датчигі жоқ.'); }
+  else toast(fmtNum(stepSt.steps) + ' / ' + fmtNum(STEP_GOAL) + ' қадам. Мақсатқа жеткенде +' + fmtMoney(STEP_CASH) + ' кэшбек.');
+});
+stepSt = loadSteps();
+if (!('DeviceMotionEvent' in window)) stepMode = 'none'; else if (typeof DeviceMotionEvent.requestPermission === 'function') stepMode = 'ask'; else stepStart();
+stepRender();
 function cashbackHTML() {
   var l = loadCash(), total = l.reduce(function (a, x) { return a + x.amount; }, 0);
   var head = '<div class="cash-card"><small>Кэшбек балансы</small><div class="cash-amount">' + fmtMoney(total) + '</div><small>Қала үшін қосқан үлесіңіз үшін</small></div>';
   if (!l.length) return head + '<div class="modal-center">' + ico('gift') + '<p>Әзірге кэшбек жоқ. Жол мәселесін хабарлап, алғашқы кэшбегіңізді алыңыз.</p></div><button class="btn btn-md qadam-button" type="button" data-go-report>Мәселені хабарлау ' + ico('arrow-right') + '</button>';
-  return head + '<div class="cash-rules"><small>Өтінім жібергенде +' + fmtMoney(CASH_SEND) + ', өтінім орындалғанда +' + fmtMoney(CASH_DONE) + '</small></div><div class="cash-list">' + l.map(function (x) {
+  return head + '<div class="cash-rules"><small>Өтінім жібергенде +' + fmtMoney(CASH_SEND) + ', өтінім орындалғанда +' + fmtMoney(CASH_DONE) + ', күніне ' + fmtNum(STEP_GOAL) + ' қадам үшін +' + fmtMoney(STEP_CASH) + '</small></div><div class="cash-list">' + l.map(function (x) {
     return '<div class="cash-row"><span class="cash-ico">' + ico('gift') + '</span><span class="cash-t"><strong>' + esc(x.title) + '</strong><small>' + esc(fmtDate(x.date)) + '</small></span><b class="cash-plus">+' + fmtMoney(x.amount) + '</b></div>';
   }).join('') + '</div><small class="req-note">Сомалар үлгі ретінде көрсетілген, нақты төлем әлі қосылмаған.</small>';
 }
@@ -759,7 +1340,7 @@ function panelHTML(p) {
     case 'profile': return '<div class="profile-avatar">' + ico('user') + '</div><p>Қонақ профилі</p><p>Тіркелу қызметі әлі қосылмаған. Картаны тіркелмей пайдалана аласыз.</p>';
     case 'notifications': return '<div class="modal-center">' + ico('bell') + '<p>Жаңа хабарламалар жоқ.</p><p>Қала белгілері мен ауа райы — үлгі деректер.</p></div>';
     case 'navigator': return '<form class="modal-fields" id="navForm" autocomplete="off"><label>Қайда барғыңыз келеді?<input id="nSearch" placeholder="Мекенжай немесе орын іздеу…"></label></form>' +
-      (state.destination ? '<p>Таңдалған орын: ' + esc(placeLabel(state.destination)) + '</p>' : '') +
+      (state.destination ? '<p>Таңдалған орын: ' + esc(placeLabel(state.destination)) + '</p><button class="btn btn-md qadam-button" type="button" data-route>Маршрут құру ' + ico('navigation') + '</button>' : '') +
       '<button class="btn btn-md qadam-button" type="button" data-pick-nav>Картадан таңдау ' + ico('map-pin') + '</button>' +
       '<p id="nHint">Танымал орындар</p><div id="nResults">' + navListHTML('') + '</div>';
     case 'report': return '<form class="modal-fields" id="reportForm"><label>Орын<input id="rPlace" readonly value="' + esc(destText()) + '"></label>' +
@@ -778,7 +1359,7 @@ function panelHTML(p) {
       '<div class="sent-gift">' + ico('gift') + '</div><div class="sent-cash">Сізге ' + fmtMoney(CASH_SEND) + ' кэшбек жіберілді.</div><button class="btn btn-md qadam-button" data-close-panel>Жабу</button>';
     case 'cashback': return cashbackHTML();
     case 'transport': return '<div class="modal-center">' + ico('bus') + '<p>Нақты уақыттағы автобустар әлі қосылмаған. Картадағы көлік белгілері — үлгі деректер.</p></div><button class="btn btn-md qadam-button" data-stop>Картадан қарау ' + ico('map-pin') + '</button>';
-    case 'taxi': return '<form class="modal-fields" id="taxiForm"><label>Бастапқы орын<input value="Қызылорда орталығы" readonly></label><label>Баратын орын<input id="tDest" required value="' + esc(state.taxiDest) + '" placeholder="Мекенжай"></label><button class="btn btn-md qadam-button" type="submit">Бағаны тексеру ' + ico('arrow-right') + '</button></form>';
+    case 'taxi': return taxiHTML();
     case 'scan': return '<div class="modal-center" id="scanBox">' + ico('scan') + '</div><button class="btn btn-md qadam-button" data-camera>Камераны ашу</button>';
   }
   return '';
@@ -790,16 +1371,18 @@ document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { cl
 
 mBody.addEventListener('click', function (e) {
   var b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.t || b.dataset.tsug !== undefined || b.dataset.tar) { taxiClick(b); return; }
   if (b.dataset.req) { state.reqId = b.dataset.req; openPanel('request'); }
   else if (b.hasAttribute('data-req-back')) openPanel('requests');
   else if (b.hasAttribute('data-go-report')) openPanel('report');
   else if (b.hasAttribute('data-req-next')) {
     var rl = loadReqs(), rr = rl.filter(function (x) { return String(x.id) === String(b.dataset.id); })[0];
-    if (rr && reqStep(rr) < STATUSES.length - 1) { rr.step = reqStep(rr) + 1; rr.history = rr.history || [rr.date]; rr.history[rr.step] = new Date().toISOString(); saveReqs(rl); if (rr.step === STATUSES.length - 1) addCash(CASH_DONE, 'Өтінім орындалды: ' + rr.type); }
+    if (rr && reqStep(rr) < STATUSES.length - 1) { rr.step = reqStep(rr) + 1; rr.history = rr.history || [rr.date]; rr.history[rr.step] = new Date().toISOString(); saveReqs(rl); syncUserMarkers(); if (rr.step === STATUSES.length - 1) addCash(CASH_DONE, 'Өтінім орындалды: ' + rr.type); }
     openPanel('request');
   }
-  else if (b.dataset.pick) { selectPlace(PLACES[+b.dataset.pick]); closePanel(); }
-  else if (b.dataset.nres) { var r = navRemote[+b.dataset.nres]; selectPlace({ name: r.sub ? r.name + ', ' + r.sub : r.name, coordinates: r.coordinates }); closePanel(); }
+  else if (b.dataset.pick) { selectPlace(PLACES[+b.dataset.pick]); closePanel(); startRoute(state.destination); }
+  else if (b.dataset.nres) { var r = navRemote[+b.dataset.nres]; selectPlace({ name: r.sub ? r.name + ', ' + r.sub : r.name, coordinates: r.coordinates }); closePanel(); startRoute(state.destination); }
+  else if (b.hasAttribute('data-route')) { closePanel(); startRoute(state.destination); }
   else if (b.hasAttribute('data-pick-nav')) { closePanel(); startPicking('navigator'); }
   else if (b.hasAttribute('data-close-panel')) closePanel();
   else if (b.hasAttribute('data-stop')) { selectPlace({ name: 'Аялдама · үлгі белгі', coordinates: [65.514, 44.854] }); closePanel(); }
@@ -820,12 +1403,14 @@ mBody.addEventListener('submit', function (e) {
     addRequest({ id: Date.now(), type: state.reportType, text: state.reportText, place: destText(), coordinates: state.destination.coordinates, date: new Date().toISOString(), step: 0, history: [new Date().toISOString()] }, photoUrl);
     state.reportText = ''; state.reportType = 'Жол шұңқыры'; state.photo = '';
     openPanel('sent');
-  } else if (e.target.id === 'taxiForm') {
-    state.taxiDest = $('tDest').value;
-    feedback('Нақты бағаны алу үшін такси қызметін қосу қажет.');
   }
 });
-mBody.addEventListener('input', function (e) { if (e.target.id === 'nSearch') navSearch(e.target.value); });
+mBody.addEventListener('input', function (e) {
+  if (e.target.id === 'nSearch') navSearch(e.target.value);
+  else if (e.target.classList.contains('tx-ex')) { taxi[e.target.dataset.x] = e.target.value; }
+  else if (e.target.classList.contains('tx-in')) { taxi.active = e.target.dataset.f; taxi[taxi.active] = null; taxi.q = null; taxi.qseq++; taxi.loading = false; taxiQuoteRender(); taxiSearch(e.target.value); }
+});
+mBody.addEventListener('focusin', function (e) { if (e.target.classList && e.target.classList.contains('tx-in')) { taxi.active = e.target.dataset.f; taxiSearch(e.target.value); } });
 mBody.addEventListener('change', function (e) {
   if (e.target.id === 'rPhoto' || e.target.id === 'rPhotoCam') {
     var file = e.target.files && e.target.files[0]; if (!file) return;
@@ -886,8 +1471,28 @@ function styleUrl(s) {
 }
 function setStatus(t) { $('mapStatus').textContent = '· ' + t; }
 
-var ctl = null;
+var ctl = null, infoM = null;
+function showInfo(m) {
+  infoM = m; if (!isFull()) setFull(true);
+  var rb = $('routeBar'), card = $('infoCard');
+  $('icTitle').textContent = m.icon + ' ' + m.title; $('icText').textContent = m.detail;
+  card.style.bottom = rb.hidden ? '' : (rb.offsetHeight + 92) + 'px'; card.hidden = false;
+  if (window.cityMap && window.cityMap.focus) window.cityMap.focus(m.coordinates);
+}
+function userMarkers() {
+  var last = STATUSES.length - 1;
+  return loadReqs().filter(function (q) { return q.coordinates && (q.step || 0) < last; }).map(function (q) {
+    var w = q.type === 'Жол жұмысы';
+    return { id: String(q.id), coordinates: q.coordinates, type: w ? 'work' : 'closure', icon: w ? '⚒' : '!', title: q.type || 'Мәселе',
+      detail: 'Сіздің өтініміңіз · ' + (q.text || '') + ' · ' + STATUSES[Math.min(reqStep(q), last)].t };
+  });
+}
+function syncUserMarkers() { if (window.cityMap && window.cityMap.sync) window.cityMap.sync(userMarkers()); }
+function hideInfo() { $('infoCard').hidden = true; }
+$('icClose').addEventListener('click', hideInfo);
+$('icRoute').addEventListener('click', function () { if (!infoM) return; hideInfo(); selectPlace({ name: infoM.title, coordinates: infoM.coordinates }); startRoute(state.destination); });
 function onMapTap(lng, lat) {
+  hideInfo();
   var p = { name: 'Таңдалған орын', custom: true, coordinates: [lng, lat] };
   if (state.picking) { selectPlace(p); finishPicking(true); return; }
   if (!isFull()) { setFull(true); return; }
@@ -917,6 +1522,34 @@ function startLite() {
     if (ji >= jsU.length) { setStatus('Картаны жүктеу қатесі'); return; }
     var sc = document.createElement('script'); sc.src = jsU[ji++]; sc.onload = initLite; sc.onerror = load; document.head.appendChild(sc);
   })();
+}
+/* ---------- Навигация маркері: көк үшбұрыш, тегіс анимация ---------- */
+function navArrowEl(demo) {
+  var d = document.createElement('div'); d.className = 'nav-arrow' + (demo ? ' demo' : '');
+  d.innerHTML = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3L41 42L24 33L7 42Z" style="fill:var(--na)" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/><path d="M24 11L34 34L24 29L14 34Z" style="fill:var(--nb);opacity:.55"/></svg>';
+  return d;
+}
+function circlePoly(c, r) {
+  var pts = [], n = 48, k = 111320, cl = Math.cos(c[1] * Math.PI / 180), i, a;
+  for (i = 0; i <= n; i++) { a = i / n * 2 * Math.PI; pts.push([c[0] + Math.cos(a) * r / (k * cl), c[1] + Math.sin(a) * r / k]); }
+  return { type: 'Feature', geometry: { type: 'Polygon', coordinates: [pts] }, properties: {} };
+}
+function navAnimator(apply) {
+  var cur = null, from = null, to = null, t0 = 0, dur = 900, raf = 0;
+  function dA(a, b) { return ((b - a + 540) % 360) - 180; }
+  function frame(now) {
+    var k = Math.min(1, (now - t0) / dur), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+    cur = { c: [from.c[0] + (to.c[0] - from.c[0]) * e, from.c[1] + (to.c[1] - from.c[1]) * e], h: (from.h + dA(from.h, to.h) * e + 360) % 360, a: from.a + (to.a - from.a) * e, r: to.r };
+    apply(cur); raf = k < 1 ? requestAnimationFrame(frame) : 0;
+  }
+  return {
+    go: function (c, h, a, r, ms) {
+      var tg = { c: c, h: h == null ? (cur ? cur.h : 0) : h, a: a, r: r };
+      if (!cur) { cur = tg; from = to = tg; apply(cur); return; }
+      from = cur; to = tg; dur = ms || 900; t0 = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(frame);
+    },
+    stop: function () { cancelAnimationFrame(raf); raf = 0; cur = null; }
+  };
 }
 function solveH(src, dst) {
   var A = [], b = [], i, c, r, k;
@@ -949,7 +1582,7 @@ function initLite() {
   setStyleLite(state.style);
   MARKERS.forEach(function (m) {
     L.marker([m.coordinates[1], m.coordinates[0]], { icon: L.divIcon({ className: 'map-pin pin-' + m.type, html: m.icon, iconSize: [28, 34], iconAnchor: [14, 34] }), title: m.title, keyboard: true })
-      .bindPopup(m.title + ' — ' + m.detail, { offset: [0, -28] }).addTo(map);
+      .on('click', function () { showInfo(m); }).addTo(map);
   });
   var selM = null, probes = [], down = null;
   function setModeLite(m) {
@@ -970,15 +1603,59 @@ function initLite() {
     var pt = toLocal(e.clientX, e.clientY), ll = map.containerPointToLatLng(L.point(pt[0], pt[1]));
     onMapTap(ll.lng, ll.lat);
   });
+  var rLayer = L.layerGroup().addTo(map), uLayer = L.layerGroup().addTo(map), posL = null, accL = null, nextL = null, lUser = 0, lEl = null, lAnim = null;
+  map.on('dragstart', function () { lUser = Date.now(); });
   ctl = { zoomIn: function () { map.zoomIn(); }, zoomOut: function () { map.zoomOut(); } };
   window.cityMap = {
     setMode: setModeLite, setStyle: setStyleLite,
+    sync: function (list) {
+      uLayer.clearLayers();
+      list.forEach(function (m) {
+        L.marker([m.coordinates[1], m.coordinates[0]], { icon: L.divIcon({ className: 'map-pin pin-' + m.type, html: m.icon, iconSize: [28, 34], iconAnchor: [14, 34] }), title: m.title })
+          .on('click', function () { showInfo(m); }).addTo(uLayer);
+      });
+    },
+    focus: function (c) { setTimeout(function () { map.invalidateSize(); map.setView([c[1], c[0]], Math.max(map.getZoom(), 15)); }, 350); },
+    clearRoute: function () { rLayer.clearLayers(); },
+    setPos: function (c, hd, acc, rel, demo) {
+      if (!posL) {
+        lEl = navArrowEl(demo);
+        posL = L.marker([c[1], c[0]], { icon: L.divIcon({ className: 'nav-arrow-l', html: '', iconSize: [48, 48], iconAnchor: [24, 24] }), interactive: false, keyboard: false, zIndexOffset: 1000 }).addTo(map);
+        posL.getElement().appendChild(lEl);
+        accL = L.circle([c[1], c[0]], { radius: acc || 20, color: '#2b7fff', weight: 1, fillColor: '#2b7fff', fillOpacity: .15, interactive: false }).addTo(map);
+        lAnim = navAnimator(function (s) {
+          var ll = [s.c[1], s.c[0]]; posL.setLatLng(ll); accL.setLatLng(ll); accL.setRadius(Math.max(5, s.a)); lEl.style.transform = 'rotate(' + s.h + 'deg)';
+          if (Date.now() - lUser > 6000) {
+            map.setView(ll, Math.max(map.getZoom(), 17), { animate: false });
+            map.panBy([0, -Math.round(map.getSize().y * 0.12)], { animate: false });
+          }
+        });
+      }
+      lEl.classList.toggle('demo', !!demo);
+      lAnim.go(c, hd, acc || 20, rel, demo ? 280 : 1000);
+    },
+    clearPos: function () {
+      if (lAnim) { lAnim.stop(); lAnim = null; }
+      if (posL) { map.removeLayer(posL); posL = null; } if (accL) { map.removeLayer(accL); accL = null; } lEl = null;
+    },
+    setNext: function (c) {
+      if (nextL) { map.removeLayer(nextL); nextL = null; }
+      if (c) nextL = L.circleMarker([c[1], c[0]], { radius: 10, color: '#1e6bff', weight: 5, fillColor: '#fff', fillOpacity: 1, interactive: false }).addTo(map);
+    },
+    drawRoute: function (coords, probs, old, keep) {
+      rLayer.clearLayers(); var ll = coords.map(function (c) { return [c[1], c[0]]; });
+      if (old) L.polyline(old.map(function (c) { return [c[1], c[0]]; }), { color: '#ff9f43', weight: 4, dashArray: '8 8' }).addTo(rLayer);
+      L.polyline(ll, { color: '#ffffff', weight: 13, opacity: .95 }).addTo(rLayer); L.polyline(ll, { color: '#1e6bff', weight: 8, lineCap: 'round', lineJoin: 'round' }).addTo(rLayer);
+      probs.forEach(function (p) { L.circleMarker([p.c[1], p.c[0]], { radius: 7, color: '#fff', weight: 2, fillColor: '#ff4d6d', fillOpacity: 1 }).addTo(rLayer); });
+      if (!keep) map.fitBounds(L.latLngBounds(ll), { paddingTopLeft: [30, 120], paddingBottomRight: [30, 280] });
+    },
     select: function (place) {
       if (selM) map.removeLayer(selM);
       selM = L.marker([place.coordinates[1], place.coordinates[0]], { icon: L.divIcon({ className: 'selected-pin', iconSize: [19, 19], iconAnchor: [9, 9] }), interactive: false }).addTo(map);
       map.flyTo([place.coordinates[1], place.coordinates[0]], 15, { duration: 1 });
     }
   };
+  syncUserMarkers();
   if (state.mode === '3D') setModeLite('3D');
   setStatus('Қызылорда · жеңіл карта');
 }
@@ -996,7 +1673,43 @@ function initMap() {
   loadTimer = setTimeout(fail, 12000);
   map.on('load', function () { loaded = true; clearTimeout(loadTimer); setStatus('Қызылорда'); });
   map.on('error', function (e) { if (!loaded && !(e && e.sourceId)) fail(); else if (!loaded) return; else setStatus('Картаны жүктеу қатесі'); });
+  var routeData = null, posMk = null, posEl = null, um = [], mAnim = null, mUser = 0, navPad = null, needZoom = true, camRot = false, accF = null, nextF = null;
+  ['dragstart', 'zoomstart', 'rotatestart', 'pitchstart'].forEach(function (ev) { map.on(ev, function (e) { if (e && e.originalEvent) mUser = Date.now(); }); });
+  function paintNav() {
+    if (!map.isStyleLoaded()) { map.once('idle', paintNav); return; }
+    if (!map.getSource('nav-acc')) {
+      map.addSource('nav-acc', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+      map.addLayer({ id: 'nav-acc-fill', type: 'fill', source: 'nav-acc', paint: { 'fill-color': '#2b7fff', 'fill-opacity': 0.16 } });
+      map.addLayer({ id: 'nav-acc-line', type: 'line', source: 'nav-acc', paint: { 'line-color': '#2b7fff', 'line-opacity': 0.55, 'line-width': 1.5 } });
+    }
+    if (!map.getSource('nav-next')) {
+      map.addSource('nav-next', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+      map.addLayer({ id: 'nav-next', type: 'circle', source: 'nav-next', paint: { 'circle-radius': 10, 'circle-color': '#ffffff', 'circle-stroke-color': '#1e6bff', 'circle-stroke-width': 5 } });
+    }
+    map.getSource('nav-acc').setData(accF ? { type: 'FeatureCollection', features: [accF] } : { type: 'FeatureCollection', features: [] });
+    map.getSource('nav-next').setData(nextF ? { type: 'FeatureCollection', features: [nextF] } : { type: 'FeatureCollection', features: [] });
+  }
+  function calcPad() {
+    var m = $('mapCanvas').getBoundingClientRect(), t = document.querySelector('.nav-top'), b = document.querySelector('.nav-bottom');
+    var top = t ? Math.max(0, t.getBoundingClientRect().bottom - m.top + 16) : 0, bot = b ? Math.max(0, m.bottom - b.getBoundingClientRect().top + 8) : 0;
+    return { top: top + 36, bottom: bot, left: 0, right: 0 }; // маркер көрінетін аймақтың ортасынан сәл төмен
+  }
+  function paintRoute() {
+    ['route-line', 'route-casing', 'route-old', 'route-avoid'].forEach(function (id) { if (map.getLayer(id)) map.removeLayer(id); });
+    ['route', 'route-old', 'route-avoid'].forEach(function (id) { if (map.getSource(id)) map.removeSource(id); });
+    if (!routeData) return;
+    if (routeData.old) {
+      map.addSource('route-old', { type: 'geojson', data: { type: 'Feature', geometry: { type: 'LineString', coordinates: routeData.old } } });
+      map.addLayer({ id: 'route-old', type: 'line', source: 'route-old', layout: { 'line-join': 'round' }, paint: { 'line-color': '#ff9f43', 'line-width': 4, 'line-dasharray': [2, 2] } });
+    }
+    map.addSource('route', { type: 'geojson', data: { type: 'Feature', geometry: { type: 'LineString', coordinates: routeData.coords } } });
+    map.addLayer({ id: 'route-casing', type: 'line', source: 'route', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#ffffff', 'line-width': ['interpolate', ['linear'], ['zoom'], 10, 8, 14, 13, 18, 22], 'line-opacity': .95 } });
+    map.addLayer({ id: 'route-line', type: 'line', source: 'route', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#1e6bff', 'line-width': ['interpolate', ['linear'], ['zoom'], 10, 5, 14, 8, 18, 14] } });
+    map.addSource('route-avoid', { type: 'geojson', data: { type: 'FeatureCollection', features: routeData.probs.map(function (p) { return { type: 'Feature', geometry: { type: 'Point', coordinates: p.c }, properties: {} }; }) } });
+    map.addLayer({ id: 'route-avoid', type: 'circle', source: 'route-avoid', paint: { 'circle-radius': 7, 'circle-color': '#ff4d6d', 'circle-stroke-color': '#ffffff', 'circle-stroke-width': 2 } });
+  }
   map.on('style.load', function () {
+    paintRoute(); if (posMk || nextF) paintNav();
     if (map.getLayer('building-3d')) return;
     var layers = map.getStyle().layers || [];
     var firstSymbol = layers.filter(function (l) { return l.type === 'symbol'; })[0];
@@ -1009,8 +1722,8 @@ function initMap() {
   });
   MARKERS.forEach(function (m) {
     var el = document.createElement('button'); el.className = 'map-pin pin-' + m.type; el.setAttribute('aria-label', m.title); el.textContent = m.icon;
-    var popup = new maplibregl.Popup({ offset: 25, closeButton: true }).setText(m.title + ' — ' + m.detail);
-    new maplibregl.Marker({ element: el }).setLngLat(m.coordinates).setPopup(popup).addTo(map);
+    el.addEventListener('click', function (e) { e.stopPropagation(); showInfo(m); });
+    new maplibregl.Marker({ element: el }).setLngLat(m.coordinates).addTo(map);
   });
   map.on('click', function (e) {
     if (e.originalEvent.target.closest('.map-pin')) return;
@@ -1025,6 +1738,53 @@ function initMap() {
       map.easeTo(o);
     },
     setStyle: function (s) { map.setStyle(styleUrl(s)); },
+    sync: function (list) {
+      um.forEach(function (x) { x.remove(); }); um = [];
+      list.forEach(function (m) {
+        var el = document.createElement('button'); el.className = 'map-pin pin-' + m.type; el.setAttribute('aria-label', m.title); el.textContent = m.icon;
+        el.addEventListener('click', function (e) { e.stopPropagation(); showInfo(m); });
+        um.push(new maplibregl.Marker({ element: el }).setLngLat(m.coordinates).addTo(map));
+      });
+    },
+    clearRoute: function () { routeData = null; if (map.isStyleLoaded()) paintRoute(); },
+    setPos: function (c, hd, acc, rel, demo) {
+      if (!posMk) {
+        posEl = navArrowEl(demo);
+        posMk = new maplibregl.Marker({ element: posEl, rotationAlignment: 'map', pitchAlignment: 'map', anchor: 'center' }).setLngLat(c).addTo(map);
+        needZoom = true; mUser = 0;
+        mAnim = navAnimator(function (s) {
+          posMk.setLngLat(s.c); posMk.setRotation(s.h);
+          accF = circlePoly(s.c, Math.max(5, s.a));
+          if (map.getSource('nav-acc')) map.getSource('nav-acc').setData({ type: 'FeatureCollection', features: [accF] });
+          if (Date.now() - mUser > 6000) {
+            var o = { center: s.c, padding: navPad || calcPad(), pitch: state.mode === '3D' ? 60 : 40 };
+            if (camRot) o.bearing = s.h;
+            if (needZoom) { o.zoom = 17; needZoom = false; }
+            map.jumpTo(o);
+          }
+        });
+        paintNav();
+      }
+      posEl.classList.toggle('demo', !!demo); camRot = !!rel; navPad = calcPad();
+      mAnim.go(c, hd, acc || 20, rel, demo ? 280 : 1000);
+    },
+    clearPos: function () {
+      if (mAnim) { mAnim.stop(); mAnim = null; }
+      accF = null; nextF = null; if (map.getSource('nav-acc')) paintNav();
+      if (posMk) { posMk.remove(); posMk = null; posEl = null; navPad = null; map.easeTo({ pitch: MODES[state.mode].pitch, bearing: MODES[state.mode].bearing, padding: { top: 0, bottom: 0, left: 0, right: 0 }, duration: 600 }); }
+    },
+    setNext: function (c) {
+      nextF = c ? { type: 'Feature', geometry: { type: 'Point', coordinates: c }, properties: {} } : null;
+      if (c || map.getSource('nav-next')) paintNav();
+    },
+    drawRoute: function (coords, probs, old, keep) {
+      routeData = { coords: coords, probs: probs, old: old };
+      if (map.isStyleLoaded()) paintRoute(); else map.once('idle', paintRoute);
+      if (keep) return;
+      var b = new maplibregl.LngLatBounds(); coords.forEach(function (c) { b.extend(c); });
+      map.fitBounds(b, { padding: { top: 120, bottom: 280, left: 40, right: 40 }, maxZoom: 16, duration: 1000 });
+    },
+    focus: function (c) { setTimeout(function () { map.resize(); map.flyTo({ center: c, zoom: Math.max(map.getZoom(), 15.5), essential: true }); }, 350); },
     select: function (place) {
       if (selMarker) selMarker.remove();
       var el = document.createElement('div'); el.className = 'selected-pin';
@@ -1032,6 +1792,7 @@ function initMap() {
       map.flyTo({ center: place.coordinates, zoom: 14.5, essential: true });
     }
   };
+  syncUserMarkers();
 }
 function loadMapLib(urls, i) {
   if (window.maplibregl) return initMap();
